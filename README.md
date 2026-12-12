@@ -34,10 +34,9 @@ Safety behaviour:
 - **Remove from one collection**: on the first post it checks that the post left the collection but is still saved. If Instagram unsaved it everywhere instead, the post is saved back into the collection and the run stops, so it never unsaves more than you asked.
 - Clicking **Start** asks for a second click to confirm.
 - Nothing leaves your browser. There's no license server, no telemetry and no remote config.
-- Bulk automation goes against Instagram's terms and could get an account restricted.
 
 ## Notes
 - Keep the Instagram tab open. Reloading or closing it ends the run, and the popup will say so. You can close the popup or switch tabs.
 - Instagram's private web API isn't documented and can change. If unsaving starts failing, the run stops and tells you rather than carrying on.
 - Bulk actions can trigger Instagram's limits. Careful speed and a limit of a few hundred per session are the safest choice.
-
+- Bulk automation goes against Instagram's terms and could get an account restricted.
