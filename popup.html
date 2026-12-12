@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Saved Sweeper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="30" height="30" alt="">
+    <div>
+      <h1>Saved Sweeper</h1>
+      <div class="sub" id="account">Bulk-unsave Instagram posts</div>
+    </div>
+  </header>
+
+  <section id="not-ig" hidden>
+    <p>Open Instagram (logged in) in this tab to get started.</p>
+    <button id="open-ig" class="primary">Open instagram.com</button>
+  </section>
+
+  <main id="app" hidden>
+    <div class="stats">
+      <div class="stat"><span class="num" id="s-count">0</span><span class="lbl">unsaved</span></div>
+      <div class="stat"><span class="num" id="s-rate">0</span><span class="lbl">per min</span></div>
+      <div class="stat"><span class="num" id="s-time">0:00</span><span class="lbl">elapsed</span></div>
+    </div>
+    <div class="bar" id="bar"><div id="bar-fill"></div></div>
+    <div class="status" id="status" role="status" aria-live="polite">Ready.</div>
+
+    <fieldset id="setup">
+      <div class="seg" role="tablist" aria-label="What to unsave">
+        <button type="button" role="tab" data-mode="all" aria-selected="true">All saved posts</button>
+        <button type="button" role="tab" data-mode="collections" aria-selected="false">Collections</button>
+      </div>
+
+      <div id="pane-all" class="pane">
+        Unsaves every post in your Saved, which also empties every collection.
+      </div>
+
+      <div id="pane-collections" class="pane" hidden>
+        <div class="row">
+          <button type="button" id="load" class="ghost">↻ Load collections</button>
+          <label class="tiny"><input type="checkbox" id="select-all"> All</label>
+        </div>
+        <div id="list" class="list"><div class="empty">Load your collections to choose.</div></div>
+        <label class="check"><input type="checkbox" id="everywhere">
+          <span>Unsave everywhere <em>(also removes from All posts)</em></span></label>
+        <label class="check"><input type="checkbox" id="delete-empty" checked>
+          <span>Delete each collection once it's empty</span></label>
+      </div>
+
+      <div class="row settings">
+        <label>Limit
+          <input type="number" id="limit" min="0" step="1" placeholder="All" inputmode="numeric">
+        </label>
+        <label>Speed
+          <select id="speed">
+            <option value="careful">Careful</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <button id="start" class="primary">Start unsaving</button>
+    <button id="stop" class="danger" hidden>Stop</button>
+    <p class="hint">Runs inside your Instagram tab. You can close this popup; keep the tab open.</p>
+
+    <details id="history-box">
+      <summary>Recent runs</summary>
+      <ul id="history"></ul>
+    </details>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

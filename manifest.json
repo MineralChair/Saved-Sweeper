@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Saved Sweeper",
+  "version": "1.0.0",
+  "description": "Bulk-unsave your Instagram saved posts: everything, or chosen collections. Runs in your own logged-in tab.",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "scripting", "tabs"],
+  "host_permissions": ["https://www.instagram.com/*", "https://instagram.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Saved Sweeper",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
