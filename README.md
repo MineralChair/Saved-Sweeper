@@ -4,7 +4,7 @@ A Chrome extension (Manifest V3) that bulk-unsaves your Instagram saved posts.
 
 ## Install
 1. Unzip this folder.
-2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the `saved-sweeper` folder.
+2. Open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the `saved-sweeper` folder.
 3. Open instagram.com while logged in, click the toolbar icon.
 
 ## What it does
@@ -34,6 +34,7 @@ Safety behaviour:
 - **Remove from one collection**: on the first post it checks that the post left the collection but is still saved. If Instagram unsaved it everywhere instead, the post is saved back into the collection and the run stops, so it never unsaves more than you asked.
 - Clicking **Start** asks for a second click to confirm.
 - Nothing leaves your browser. There's no license server, no telemetry and no remote config.
+- Bulk automation goes against Instagram's terms and could get an account restricted.
 
 ## Notes
 - Keep the Instagram tab open. Reloading or closing it ends the run, and the popup will say so. You can close the popup or switch tabs.
